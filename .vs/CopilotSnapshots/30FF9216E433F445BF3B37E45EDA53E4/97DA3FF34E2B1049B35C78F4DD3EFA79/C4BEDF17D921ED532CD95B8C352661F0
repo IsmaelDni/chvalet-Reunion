@@ -1,0 +1,104 @@
+﻿File: Projet\Main\Form1.Designer.cs
+````````csharp
+
+namespace Projet
+{
+    partial class Form1
+    {
+     
+        
+            private System.ComponentModel.IContainer components = null;
+
+            // Déclaration des contrôles
+            private System.Windows.Forms.Panel panelMenu;
+            private System.Windows.Forms.Button btnImporter;
+            private System.Windows.Forms.Button btnEditerBDD;
+            private System.Windows.Forms.Button btnCreerListe;
+            private System.Windows.Forms.DataGridView dgvParticipants;
+            private System.Windows.Forms.StatusStrip statusStrip1;
+            private System.Windows.Forms.ToolStripStatusLabel lblStatut;
+            private System.Windows.Forms.Label lblTitre;
+
+            protected override void Dispose(bool disposing)
+            {
+                if (disposing && (components != null))
+                {
+                    components.Dispose();
+                }
+                base.Dispose(disposing);
+            }
+
+            private void InitializeComponent()
+            {
+                this.panelMenu = new System.Windows.Forms.Panel();
+                this.btnImporter = new System.Windows.Forms.Button();
+                this.btnEditerBDD = new System.Windows.Forms.Button();
+                this.btnCreerListe = new System.Windows.Forms.Button();
+                this.dgvParticipants = new System.Windows.Forms.DataGridView();
+                this.statusStrip1 = new System.Windows.Forms.StatusStrip();
+                this.lblStatut = new System.Windows.Forms.ToolStripStatusLabel();
+                this.lblTitre = new System.Windows.Forms.Label();
+
+                this.panelMenu.SuspendLayout();
+                ((System.ComponentModel.ISupportInitialize)(this.dgvParticipants)).BeginInit();
+                this.SuspendLayout();
+
+                // 1. Panel de Gauche (Menu)
+                this.panelMenu.BackColor = System.Drawing.Color.LightSlateGray;
+                this.panelMenu.Controls.Add(this.btnCreerListe);
+                this.panelMenu.Controls.Add(this.btnEditerBDD);
+                this.panelMenu.Controls.Add(this.btnImporter);
+                this.panelMenu.Dock = System.Windows.Forms.DockStyle.Left;
+                this.panelMenu.Location = new System.Drawing.Point(0, 0);
+                this.panelMenu.Size = new System.Drawing.Size(200, 450);
+
+                // Bouton Importer
+                this.btnImporter.Location = new System.Drawing.Point(12, 80);
+                this.btnImporter.Size = new System.Drawing.Size(175, 45);
+                this.btnImporter.Text = "📥 Importer un tableau";
+                this.btnImporter.Click += new System.EventHandler(this.btnImporter_Click);
+
+                // Bouton Éditer BDD
+                this.btnEditerBDD.Location = new System.Drawing.Point(12, 140);
+                this.btnEditerBDD.Size = new System.Drawing.Size(175, 45);
+                this.btnEditerBDD.Text = "⚙️ Éditer la BDD";
+                this.btnEditerBDD.Click += new System.EventHandler(this.btnEditerBDD_Click);
+
+                // Bouton Créer Liste
+                this.btnCreerListe.Location = new System.Drawing.Point(12, 200);
+                this.btnCreerListe.Size = new System.Drawing.Size(175, 45);
+                this.btnCreerListe.Text = "📝 Créer une liste";
+
+                // 2. DataGridView (Centre)
+                this.dgvParticipants.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+                this.dgvParticipants.Dock = System.Windows.Forms.DockStyle.Fill;
+                this.dgvParticipants.Location = new System.Drawing.Point(200, 0);
+                this.dgvParticipants.Size = new System.Drawing.Size(600, 428);
+
+                // 3. Barre de Statut (Bas)
+                this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { this.lblStatut });
+                this.statusStrip1.Location = new System.Drawing.Point(200, 428);
+                this.statusStrip1.Size = new System.Drawing.Size(600, 22);
+                this.lblStatut.Text = "En attente d'initialisation...";
+
+                // Configuration de la Form
+                this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+                this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+                this.ClientSize = new System.Drawing.Size(800, 450);
+                this.Controls.Add(this.dgvParticipants);
+                this.Controls.Add(this.statusStrip1);
+                this.Controls.Add(this.panelMenu);
+                this.Name = "Form1";
+                this.Text = "Générateur de Chevalets ";
+
+                this.panelMenu.ResumeLayout(false);
+                ((System.ComponentModel.ISupportInitialize)(this.dgvParticipants)).EndInit();
+                this.ResumeLayout(false);
+                this.PerformLayout();
+            }
+
+        
+    }
+    }
+
+

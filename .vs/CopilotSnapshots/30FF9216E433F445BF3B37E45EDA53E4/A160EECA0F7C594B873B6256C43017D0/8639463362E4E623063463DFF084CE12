@@ -1,0 +1,114 @@
+﻿using GenerateurChevalet.Facades;
+using Projet.BDD_req;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Windows.Forms;
+
+namespace Projet
+{
+    public partial class Form1 : Form
+    {
+        private readonly ImportFacade _importFacade = new();
+        private List<Participant> listeParticipants;
+        private string? rootPath;
+
+        // Constructeur modifié : reçoit la liste partagée et le chemin racine
+        public Form1(List<Participant> participants, string? rootPath)
+        {
+            InitializeComponent();
+            this.listeParticipants = participants ?? new List<Participant>();
+            this.rootPath = rootPath;
+            dgvParticipants.DataSource = null;
+            dgvParticipants.DataSource = this.listeParticipants;
+        }
+
+        public Form1()
+        {
+            InitializeComponent();
+            InitialiserPremierLancement();
+        }
+
+        // Minimal implementation to satisfy calls from default ctor.
+        // When opened from MenuForm, MenuForm passes the list and this is not used.
+        private void InitialiserPremierLancement()
+        {
+            // No-op: MenuForm gère l'initialisation centrale.
+        }
+
+        // Événement : Affiche des actions pour éditer la BDD (Ajouter / Modifier / Supprimer)
+        private void btnEditerBDD_Click(object? sender, EventArgs e)
+        {
+            if (this.listeParticipants == null)
+                this.listeParticipants = new List<Participant>();
+
+            var cms = new ContextMenuStrip();
+            var add = cms.Items.Add("Ajouter");
+            var edit = cms.Items.Add("Modifier");
+            var del = cms.Items.Add("Supprimer");
+
+            add.Click += (s, ev) =>
+            {
+                using var dlg = new AddEditParticipantForm(null, true, _importFacade);
+                if (dlg.ShowDialog(this) == DialogResult.OK && dlg.ResultParticipant != null)
+                {
+                    this.listeParticipants.Add(dlg.ResultParticipant);
+                    if (!string.IsNullOrEmpty(this.rootPath)) _importFacade.SauvegarderDansBDDLocale(this.rootPath, this.listeParticipants);
+                    dgvParticipants.DataSource = null;
+                    dgvParticipants.DataSource = this.listeParticipants;
+                    lblStatut.Text = "Participant ajouté.";
+                }
+            };
+
+            edit.Click += (s, ev) =>
+            {
+                if (dgvParticipants.CurrentRow == null) return;
+                var sel = dgvParticipants.CurrentRow.DataBoundItem as Participant;
+                if (sel == null) return;
+
+                using var dlg = new AddEditParticipantForm(sel, false, _importFacade);
+                if (dlg.ShowDialog(this) == DialogResult.OK && dlg.ResultParticipant != null)
+                {
+                    int idx = this.listeParticipants.FindIndex(p => p.ID_Personnel == sel.ID_Personnel);
+                    if (idx >= 0)
+                    {
+                        this.listeParticipants[idx] = dlg.ResultParticipant;
+                        if (!string.IsNullOrEmpty(this.rootPath)) _importFacade.SauvegarderDansBDDLocale(this.rootPath, this.listeParticipants);
+                        dgvParticipants.DataSource = null;
+                        dgvParticipants.DataSource = this.listeParticipants;
+                        lblStatut.Text = "Participant modifié.";
+                    }
+                }
+            };
+
+            del.Click += (s, ev) =>
+            {
+                if (dgvParticipants.CurrentRow == null) return;
+                var sel = dgvParticipants.CurrentRow.DataBoundItem as Participant;
+                if (sel == null) return;
+
+                if (MessageBox.Show(this, $"Supprimer {sel.Prenom} {sel.Nom} ?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    this.listeParticipants.RemoveAll(p => p.ID_Personnel == sel.ID_Personnel);
+                    if (!string.IsNullOrEmpty(this.rootPath)) _importFacade.SauvegarderDansBDDLocale(this.rootPath, this.listeParticipants);
+                    dgvParticipants.DataSource = null;
+                    dgvParticipants.DataSource = this.listeParticipants;
+                    lblStatut.Text = "Participant supprimé.";
+                }
+            };
+
+            // Afficher le menu à la position du curseur (fonctionne sans dépendre d'un contrôle spécifique)
+            cms.Show(Cursor.Position);
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            // Aucun initialiseur ici : tout est géré par MenuForm
+        }
+
+        private void btnImporter_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show(this, "Utilisez le menu principal pour importer des fichiers.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+    }
+}

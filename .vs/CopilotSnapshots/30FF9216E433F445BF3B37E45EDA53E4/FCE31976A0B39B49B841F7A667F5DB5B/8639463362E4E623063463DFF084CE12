@@ -1,0 +1,128 @@
+﻿using GenerateurChevalet.Facades;
+using Projet.BDD_req;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Windows.Forms;
+using Microsoft.VisualBasic;
+
+namespace Projet
+{
+    public partial class Form1 : Form
+    {
+        private readonly ImportFacade _importFacade = new();
+        private List<Participant> listeParticipants;
+        private string? rootPath;
+
+        // Constructeur modifié : reçoit la liste partagée et le chemin racine
+        public Form1(List<Participant> participants, string? rootPath)
+        {
+            InitializeComponent();
+            this.listeParticipants = participants ?? new List<Participant>();
+            this.rootPath = rootPath;
+            dgvParticipants.DataSource = null;
+            dgvParticipants.DataSource = this.listeParticipants;
+        }
+
+        public Form1()
+        {
+            InitializeComponent();
+            InitialiserPremierLancement();
+        }
+
+        // Minimal implementation to satisfy calls from default ctor.
+        // When opened from MenuForm, MenuForm passes the list and this is not used.
+        private void InitialiserPremierLancement()
+        {
+            // No-op: MenuForm gère l'initialisation centrale.
+        }
+
+        // Événement : Affiche des actions pour éditer la BDD (Ajouter / Modifier / Supprimer)
+        private void btnEditerBDD_Click(object? sender, EventArgs e)
+        {
+            if (this.listeParticipants == null)
+                this.listeParticipants = new List<Participant>();
+
+            var cms = new ContextMenuStrip();
+            var add = cms.Items.Add("Ajouter");
+            var edit = cms.Items.Add("Modifier");
+            var del = cms.Items.Add("Supprimer");
+
+            add.Click += (s, ev) =>
+            {
+                // Demandes simples via InputBox (pas de nouveau fichier)
+                string prenom = Interaction.InputBox("Prénom:", "Ajouter - Prénom", "");
+                if (string.IsNullOrWhiteSpace(prenom)) return;
+                string nom = Interaction.InputBox("NOM:", "Ajouter - NOM", "");
+                if (string.IsNullOrWhiteSpace(nom)) return;
+                string grade = Interaction.InputBox("Grade:", "Ajouter - Grade", "");
+                string service = Interaction.InputBox("Service:", "Ajouter - Service", "");
+                string fonction = Interaction.InputBox("Fonction:", "Ajouter - Fonction", "");
+
+                int id = _importFacade.GenererIDUnique();
+                var p = new Participant(id, grade ?? string.Empty, prenom, nom, service ?? string.Empty, fonction ?? string.Empty);
+                this.listeParticipants.Add(p);
+                if (!string.IsNullOrEmpty(this.rootPath)) _importFacade.SauvegarderDansBDDLocale(this.rootPath, this.listeParticipants);
+                dgvParticipants.DataSource = null;
+                dgvParticipants.DataSource = this.listeParticipants;
+                lblStatut.Text = "Participant ajouté.";
+             };
+
+            edit.Click += (s, ev) =>
+            {
+                if (dgvParticipants.CurrentRow == null) return;
+                var sel = dgvParticipants.CurrentRow.DataBoundItem as Participant;
+                if (sel == null) return;
+
+                // Édition via InputBox (préremplissage)
+                string prenom = Interaction.InputBox("Prénom:", "Modifier - Prénom", sel.Prenom);
+                if (string.IsNullOrWhiteSpace(prenom)) return;
+                string nom = Interaction.InputBox("NOM:", "Modifier - NOM", sel.Nom);
+                if (string.IsNullOrWhiteSpace(nom)) return;
+                string grade = Interaction.InputBox("Grade:", "Modifier - Grade", sel.Grade);
+                string service = Interaction.InputBox("Service:", "Modifier - Service", sel.Service);
+                string fonction = Interaction.InputBox("Fonction:", "Modifier - Fonction", sel.Fonction);
+
+                int idx = this.listeParticipants.FindIndex(p => p.ID_Personnel == sel.ID_Personnel);
+                if (idx >= 0)
+                {
+                    var updated = new Participant(sel.ID_Personnel, grade ?? string.Empty, prenom, nom, service ?? string.Empty, fonction ?? string.Empty);
+                    this.listeParticipants[idx] = updated;
+                    if (!string.IsNullOrEmpty(this.rootPath)) _importFacade.SauvegarderDansBDDLocale(this.rootPath, this.listeParticipants);
+                    dgvParticipants.DataSource = null;
+                    dgvParticipants.DataSource = this.listeParticipants;
+                    lblStatut.Text = "Participant modifié.";
+                }
+             };
+
+            del.Click += (s, ev) =>
+            {
+                if (dgvParticipants.CurrentRow == null) return;
+                var sel = dgvParticipants.CurrentRow.DataBoundItem as Participant;
+                if (sel == null) return;
+
+                if (MessageBox.Show(this, $"Supprimer {sel.Prenom} {sel.Nom} ?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    this.listeParticipants.RemoveAll(p => p.ID_Personnel == sel.ID_Personnel);
+                    if (!string.IsNullOrEmpty(this.rootPath)) _importFacade.SauvegarderDansBDDLocale(this.rootPath, this.listeParticipants);
+                    dgvParticipants.DataSource = null;
+                    dgvParticipants.DataSource = this.listeParticipants;
+                    lblStatut.Text = "Participant supprimé.";
+                }
+            };
+
+            // Afficher le menu à la position du curseur (fonctionne sans dépendre d'un contrôle spécifique)
+            cms.Show(Cursor.Position);
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            // Aucun initialiseur ici : tout est géré par MenuForm
+        }
+
+        private void btnImporter_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show(this, "Utilisez le menu principal pour importer des fichiers.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+    }
+}

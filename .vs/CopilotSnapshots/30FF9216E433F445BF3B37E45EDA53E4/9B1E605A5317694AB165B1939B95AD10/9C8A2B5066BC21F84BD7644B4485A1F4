@@ -1,0 +1,87 @@
+﻿using GenerateurChevalet.Facades;
+using Projet.BDD_req;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Windows.Forms;
+using Microsoft.VisualBasic;
+
+namespace Projet
+{
+    public partial class Form1 : Form
+    {
+        private readonly ImportFacade _importFacade = new();
+        private List<Participant> listeParticipants;
+        private string? rootPath;
+
+        // Constructeur modifié : reçoit la liste partagée et le chemin racine
+        public Form1(List<Participant> participants, string? rootPath)
+        {
+            InitializeComponent();
+            this.listeParticipants = participants ?? new List<Participant>();
+            this.rootPath = rootPath;
+            dgvParticipants.DataSource = null;
+            dgvParticipants.DataSource = this.listeParticipants;
+        }
+
+        public Form1()
+        {
+            InitializeComponent();
+            InitialiserPremierLancement();
+        }
+
+        // Minimal implementation to satisfy calls from default ctor.
+        // When opened from MenuForm, MenuForm passes the list and this is not used.
+        private void InitialiserPremierLancement()
+        {
+            // No-op: MenuForm gère l'initialisation centrale.
+        }
+
+        // Bouton Ajouter sur la Form
+        private void BtnAjouter_Click(object? sender, EventArgs e)
+        {
+            string prenom = Interaction.InputBox("Prénom:", "Ajouter - Prénom", "");
+            if (string.IsNullOrWhiteSpace(prenom)) return;
+            string nom = Interaction.InputBox("NOM:", "Ajouter - NOM", "");
+            if (string.IsNullOrWhiteSpace(nom)) return;
+            string grade = Interaction.InputBox("Grade:", "Ajouter - Grade", "");
+            string service = Interaction.InputBox("Service:", "Ajouter - Service", "");
+            string fonction = Interaction.InputBox("Fonction:", "Ajouter - Fonction", "");
+
+            int id = _importFacade.GenererIDUnique();
+            var p = new Participant(id, grade ?? string.Empty, prenom, nom, service ?? string.Empty, fonction ?? string.Empty);
+            this.listeParticipants.Add(p);
+            if (!string.IsNullOrEmpty(this.rootPath)) _importFacade.SauvegarderDansBDDLocale(this.rootPath, this.listeParticipants);
+            dgvParticipants.DataSource = null;
+            dgvParticipants.DataSource = this.listeParticipants;
+            lblStatut.Text = "Participant ajouté.";
+        }
+
+        // Bouton Supprimer sur la Form
+        private void BtnSupprimer_Click(object? sender, EventArgs e)
+        {
+            if (dgvParticipants.CurrentRow == null) return;
+            var sel = dgvParticipants.CurrentRow.DataBoundItem as Participant;
+            if (sel == null) return;
+
+            if (MessageBox.Show(this, $"Supprimer {sel.Prenom} {sel.Nom} ?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                this.listeParticipants.RemoveAll(p => p.ID_Personnel == sel.ID_Personnel);
+                if (!string.IsNullOrEmpty(this.rootPath)) _importFacade.SauvegarderDansBDDLocale(this.rootPath, this.listeParticipants);
+                dgvParticipants.DataSource = null;
+                dgvParticipants.DataSource = this.listeParticipants;
+                lblStatut.Text = "Participant supprimé.";
+            }
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            // Aucun initialiseur ici : tout est géré par MenuForm
+        }
+
+        private void btnImporter_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show(this, "Utilisez le menu principal pour importer des fichiers.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+    }
+}

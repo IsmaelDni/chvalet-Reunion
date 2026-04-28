@@ -1,0 +1,135 @@
+﻿using ExcelDataReader;
+using Projet.BDD_req;
+using ClosedXML.Excel; // Assurez-vous d'avoir installé ce package via NuGet
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Windows.Forms;
+
+namespace GenerateurChevalet.Facades
+{
+    public class ImportFacade
+    {
+        // On passe la liste actuelle pour pouvoir vérifier les doublons
+        public List<Participant> TraiterImportationExcel(string filePath, List<Participant> listeExistante)
+        {
+            var nouveauxParticipants = new List<Participant>();
+            var comparaison = listeExistante ?? new List<Participant>();
+
+            using (var stream = File.Open(filePath, FileMode.Open, FileAccess.Read))
+            {
+                using (var reader = ExcelReaderFactory.CreateReader(stream))
+                {
+                    reader.Read(); // Sauter l'entête
+
+                    while (reader.Read())
+                    {
+                        string nom = reader.GetValue(2)?.ToString();
+                        string prenom = reader.GetValue(1)?.ToString();
+
+                        // Règle métier : Ignorer si doublon (Nom + Prénom)
+                        bool existeDeja = listeExistante.Any(p => p.Nom == nom && p.Prenom == prenom);
+
+                        if (!existeDeJa)
+                        {
+                            // Remplacement de la création de Participant pour utiliser le constructeur avec paramètres obligatoires
+                            var p = new Participant(
+                                GenererIDUnique(),
+                                reader.GetValue(0)?.ToString(),
+                                prenom,
+                                nom,
+                                reader.GetValue(3)?.ToString(),
+                                reader.GetValue(4)?.ToString()
+                            );
+                            nouveauxParticipants.Add(p);
+                        }
+                    }
+                }
+            }
+            return nouveauxParticipants;
+        }
+
+
+        public void SauvegarderDansBDDLocale(string rootPath, List<Participant> listeComplete)
+        {
+            // Le chemin vers le fichier de la BDD regroupant l'ensemble du personnel 
+            string bddFile = Path.Combine(rootPath, "BDD", "Base_Personnel.xlsx");
+
+            using (var workbook = new XLWorkbook())
+            {
+                var worksheet = workbook.Worksheets.Add("Personnel");
+
+                // Création des entêtes [cite: 14]
+                worksheet.Cell(1, 1).Value = "ID_Personnel";
+                worksheet.Cell(1, 2).Value = "Grade"; 
+                worksheet.Cell(1, 3).Value = "Prénom"; 
+                worksheet.Cell(1, 4).Value = "NOM"; 
+                worksheet.Cell(1, 5).Value = "Service"; 
+                worksheet.Cell(1, 6).Value = "Fonction"; 
+
+                // Remplissage avec la liste des participants
+                for (int i = 0; i < listeComplete.Count; i++)
+                    {
+                        worksheet.Cell(i + 2, 1).Value = listeComplete[i].ID_Personnel;
+                        worksheet.Cell(i + 2, 2).Value = listeComplete[i].Grade;
+                        worksheet.Cell(i + 2, 3).Value = listeComplete[i].Prenom;
+                        worksheet.Cell(i + 2, 4).Value = listeComplete[i].Nom;
+                        worksheet.Cell(i + 2, 5).Value = listeComplete[i].Service;
+                        worksheet.Cell(i + 2, 6).Value = listeComplete[i].Fonction;
+                    }
+
+                    workbook.SaveAs(bddFile);
+            }
+        }
+
+        
+
+
+
+    public void CreerFichierBDDInitial(string rootPath, Participant neant)
+        {
+            string cheminBDD = Path.Combine(rootPath, "BDD", "Base_Personnel.xlsx");
+
+            using (var workbook = new XLWorkbook())
+            {
+                var worksheet = workbook.Worksheets.Add("Personnel");
+
+                // 1. Création des entêtes (Conforme à la Partie 1.2 du CDC)
+                worksheet.Cell(1, 1).Value = "ID_Personnel";
+                worksheet.Cell(1, 2).Value = "Grade";
+                worksheet.Cell(1, 3).Value = "Prénom";
+                worksheet.Cell(1, 4).Value = "NOM";
+                worksheet.Cell(1, 5).Value = "Service";
+                worksheet.Cell(1, 6).Value = "Fonction";
+
+                // 2. Ajout de la ligne "Néant" obligatoire (ID 000000)
+                worksheet.Cell(2, 1).Value = neant.ID_Personnel;
+                worksheet.Cell(2, 2).Value = neant.Grade;
+                worksheet.Cell(2, 3).Value = neant.Prenom;
+                worksheet.Cell(2, 4).Value = neant.Nom;
+                worksheet.Cell(2, 5).Value = neant.Service;
+                worksheet.Cell(2, 6).Value = neant.Fonction;
+
+                // Mise en forme (optionnel) : figer la première ligne
+                worksheet.SheetView.FreezeRows(1);
+
+                workbook.SaveAs(cheminBDD);
+            }
+        }
+
+
+    public Participant GenererParticipantNeant()
+        {
+            // ID 000000 avec la mention "Néant" partout pour éviter les erreurs de liaison
+            return new Participant(000000, "Néant", "Néant", "NÉANT", "Néant", "Néant");
+        }
+
+
+        // Changement : rendre la génération d'ID accessible pour la création via l'interface
+        public int GenererIDUnique()
+        {
+            // Logique pour générer un ID à 6 chiffres
+            return new System.Random().Next(100000, 999999);
+        }
+    }
+}}}

@@ -1,0 +1,196 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\stage\\Documents\\Projet\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|c:\\users\\stage\\documents\\projet\\projet\\main\\menuform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|solutionrelative:projet\\main\\menuform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|c:\\users\\stage\\documents\\projet\\projet\\facades\\importfacade.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|solutionrelative:projet\\facades\\importfacade.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|c:\\users\\stage\\documents\\projet\\projet\\main\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|solutionrelative:projet\\main\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|c:\\users\\stage\\documents\\projet\\projet\\main\\listeeditionform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|solutionrelative:projet\\main\\listeeditionform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|c:\\users\\stage\\documents\\projet\\projet\\main\\listeditionform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|solutionrelative:projet\\main\\listeditionform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|c:\\users\\stage\\documents\\projet\\projet\\main\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|solutionrelative:projet\\main\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|c:\\users\\stage\\documents\\projet\\projet\\bdd-req\\import.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|solutionrelative:projet\\bdd-req\\import.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|C:\\Users\\stage\\Documents\\Projet\\projet\\main\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|solutionrelative:projet\\main\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F492C13-6B79-4BB3-9479-9B8FBA419C2C}|Projet\\Projet.csproj|C:\\Users\\stage\\Documents\\Projet\\projet\\main\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9F492C13-6B79-4BB3-9479-9B8FBA419C2C}|Projet\\Projet.csproj|solutionrelative:projet\\main\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|c:\\users\\stage\\documents\\projet\\projet\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|solutionrelative:projet\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|C:\\Users\\stage\\Documents\\Projet\\projet\\main\\menuform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{B2E189D3-41A3-0A1F-833A-7DD51710A070}|Projet\\Projet.csproj|solutionrelative:projet\\main\\menuform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\Form1.cs",
+              "RelativeDocumentMoniker": "Projet\\Main\\Form1.cs",
+              "ToolTip": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\Form1.cs",
+              "RelativeToolTip": "Projet\\Main\\Form1.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAYwBcAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-06T10:40:48.531Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Form1.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\Form1.Designer.cs",
+              "RelativeDocumentMoniker": "Projet\\Main\\Form1.Designer.cs",
+              "ToolTip": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\Form1.Designer.cs",
+              "RelativeToolTip": "Projet\\Main\\Form1.Designer.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAYwEMAAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-06T08:33:09.297Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ListeEditionForm.cs",
+              "DocumentMoniker": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\ListeEditionForm.cs",
+              "RelativeDocumentMoniker": "Projet\\Main\\ListeEditionForm.cs",
+              "ToolTip": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\ListeEditionForm.cs",
+              "RelativeToolTip": "Projet\\Main\\ListeEditionForm.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAAwEkAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-14T12:28:34.24Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MenuForm.cs",
+              "DocumentMoniker": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\MenuForm.cs",
+              "RelativeDocumentMoniker": "Projet\\Main\\MenuForm.cs",
+              "ToolTip": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\MenuForm.cs",
+              "RelativeToolTip": "Projet\\Main\\MenuForm.cs",
+              "ViewState": "AgIAAPsAAAAAAAAAAAAUwP4AAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-09T10:52:29.684Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "importFacade.cs",
+              "DocumentMoniker": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Facades\\importFacade.cs",
+              "RelativeDocumentMoniker": "Projet\\Facades\\importFacade.cs",
+              "ToolTip": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Facades\\importFacade.cs",
+              "RelativeToolTip": "Projet\\Facades\\importFacade.cs",
+              "ViewState": "AgIAAN4AAAAAAAAAAAAqwDcBAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-06T09:43:46.773Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ListEditionForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\ListEditionForm.Designer.cs",
+              "RelativeDocumentMoniker": "Projet\\Main\\ListEditionForm.Designer.cs",
+              "ToolTip": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\ListEditionForm.Designer.cs",
+              "RelativeToolTip": "Projet\\Main\\ListEditionForm.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-14T14:37:33.866Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "import.cs",
+              "DocumentMoniker": "C:\\Users\\stage\\Documents\\Projet\\Projet\\BDD-req\\import.cs",
+              "RelativeDocumentMoniker": "Projet\\BDD-req\\import.cs",
+              "ToolTip": "C:\\Users\\stage\\Documents\\Projet\\Projet\\BDD-req\\import.cs",
+              "RelativeToolTip": "Projet\\BDD-req\\import.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAswCEAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-06T09:42:43.914Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Form1.cs [Conception]",
+              "DocumentMoniker": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\Form1.cs",
+              "RelativeDocumentMoniker": "Projet\\Main\\Form1.cs",
+              "ToolTip": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\Form1.cs [Conception]",
+              "RelativeToolTip": "Projet\\Main\\Form1.cs [Conception]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-14T13:42:05.718Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Form1.cs [Conception]",
+              "DocumentMoniker": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\Form1.cs",
+              "RelativeDocumentMoniker": "Projet\\Main\\Form1.cs",
+              "ToolTip": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\Form1.cs [Conception]",
+              "RelativeToolTip": "Projet\\Main\\Form1.cs [Conception]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-06T07:48:12.997Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Program.cs",
+              "RelativeDocumentMoniker": "Projet\\Program.cs",
+              "ToolTip": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Program.cs",
+              "RelativeToolTip": "Projet\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-06T08:05:18.38Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MenuForm.cs [Conception]",
+              "DocumentMoniker": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\MenuForm.cs",
+              "RelativeDocumentMoniker": "Projet\\Main\\MenuForm.cs",
+              "ToolTip": "C:\\Users\\stage\\Documents\\Projet\\Projet\\Main\\MenuForm.cs [Conception]",
+              "RelativeToolTip": "Projet\\Main\\MenuForm.cs [Conception]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-09T10:52:26.12Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

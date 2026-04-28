@@ -1,0 +1,105 @@
+﻿using System;
+using System.Windows.Forms;
+using Projet.BDD_req;
+using GenerateurChevalet.Facades;
+
+namespace Projet
+{
+    public class AddEditParticipantForm : Form
+    {
+        public Participant ResultParticipant { get; private set; }
+
+        private TextBox txtID;
+        private TextBox txtGrade;
+        private TextBox txtPrenom;
+        private TextBox txtNom;
+        private TextBox txtService;
+        private TextBox txtFonction;
+        private Button btnOK;
+        private Button btnCancel;
+
+        public AddEditParticipantForm(Participant existing = null, bool isNew = false, ImportFacade facade = null)
+        {
+            this.Text = existing == null ? "Ajouter un participant" : "Modifier le participant";
+            this.FormBorderStyle = FormBorderStyle.FixedDialog;
+            this.StartPosition = FormStartPosition.CenterParent;
+            this.ClientSize = new System.Drawing.Size(360, 260);
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+
+            int leftLabel = 12, leftControl = 110, top = 12, vgap = 30;
+
+            this.Controls.Add(new Label() { Text = "ID", Left = leftLabel, Top = top + 3, Width = 90 });
+            txtID = new TextBox() { Left = leftControl, Top = top, Width = 220, ReadOnly = true };
+            this.Controls.Add(txtID);
+
+            this.Controls.Add(new Label() { Text = "Grade", Left = leftLabel, Top = top + vgap + 3, Width = 90 });
+            txtGrade = new TextBox() { Left = leftControl, Top = top + vgap, Width = 220 };
+            this.Controls.Add(txtGrade);
+
+            this.Controls.Add(new Label() { Text = "Prénom", Left = leftLabel, Top = top + vgap * 2 + 3, Width = 90 });
+            txtPrenom = new TextBox() { Left = leftControl, Top = top + vgap * 2, Width = 220 };
+            this.Controls.Add(txtPrenom);
+
+            this.Controls.Add(new Label() { Text = "NOM", Left = leftLabel, Top = top + vgap * 3 + 3, Width = 90 });
+            txtNom = new TextBox() { Left = leftControl, Top = top + vgap * 3, Width = 220 };
+            this.Controls.Add(txtNom);
+
+            this.Controls.Add(new Label() { Text = "Service", Left = leftLabel, Top = top + vgap * 4 + 3, Width = 90 });
+            txtService = new TextBox() { Left = leftControl, Top = top + vgap * 4, Width = 220 };
+            this.Controls.Add(txtService);
+
+            this.Controls.Add(new Label() { Text = "Fonction", Left = leftLabel, Top = top + vgap * 5 + 3, Width = 90 });
+            txtFonction = new TextBox() { Left = leftControl, Top = top + vgap * 5, Width = 220 };
+            this.Controls.Add(txtFonction);
+
+            btnOK = new Button() { Text = "OK", Left = 170, Width = 75, Top = this.ClientSize.Height - 40, DialogResult = DialogResult.OK };
+            btnCancel = new Button() { Text = "Annuler", Left = 255, Width = 75, Top = this.ClientSize.Height - 40, DialogResult = DialogResult.Cancel };
+            btnOK.Click += BtnOK_Click;
+
+            this.Controls.Add(btnOK);
+            this.Controls.Add(btnCancel);
+
+            if (existing != null)
+            {
+                txtID.Text = existing.ID_Personnel.ToString();
+                txtGrade.Text = existing.Grade;
+                txtPrenom.Text = existing.Prenom;
+                txtNom.Text = existing.Nom;
+                txtService.Text = existing.Service;
+                txtFonction.Text = existing.Fonction;
+            }
+            else if (isNew)
+            {
+                int id = facade?.GenererIDUnique() ?? new Random().Next(100000, 999999);
+                txtID.Text = id.ToString();
+            }
+        }
+
+        private void BtnOK_Click(object? sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtNom.Text) || string.IsNullOrWhiteSpace(txtPrenom.Text))
+            {
+                MessageBox.Show("Le nom et le prénom sont obligatoires.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.DialogResult = DialogResult.None;
+                return;
+            }
+
+            if (!int.TryParse(txtID.Text, out int id))
+            {
+                MessageBox.Show("ID invalide.", "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.DialogResult = DialogResult.None;
+                return;
+            }
+
+            ResultParticipant = new Participant(
+                id,
+                txtGrade.Text ?? string.Empty,
+                txtPrenom.Text ?? string.Empty,
+                txtNom.Text ?? string.Empty,
+                txtService.Text ?? string.Empty,
+                txtFonction.Text ?? string.Empty
+            );
+        }
+    }
+}

@@ -1,0 +1,125 @@
+﻿using GenerateurChevalet.Facades;
+using Projet.BDD_req;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Windows.Forms;
+
+namespace Projet.Main
+{
+    public class MenuForm : Form
+    {
+        private readonly ImportFacade _importFacade = new ImportFacade();
+        private List<Participant> _listeParticipants = new();
+        private string? _rootPath;
+
+        private Button btnImporter;
+        private Button btnEditer;
+        private Button btnCreer;
+
+        public MenuForm()
+        {
+            InitializeComponents();
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Menu principal";
+            Width = 420;
+            Height = 160;
+
+            InitialiserPremierLancement();
+        }
+
+        private void InitializeComponents()
+        {
+            btnImporter = new Button { Text = "Importer", Left = 20, Top = 20, Width = 120 };
+            btnEditer = new Button { Text = "Éditer", Left = 150, Top = 20, Width = 120 };
+            btnCreer = new Button { Text = "Créer BDD", Left = 280, Top = 20, Width = 120 };
+
+            btnImporter.Click += BtnImporter_Click;
+            btnEditer.Click += BtnEditer_Click;
+            btnCreer.Click += BtnCreer_Click;
+
+            Controls.Add(btnImporter);
+            Controls.Add(btnEditer);
+            Controls.Add(btnCreer);
+        }
+
+        private void InitialiserPremierLancement()
+        {
+            string logFile = Path.Combine(Application.StartupPath, "config.log");
+
+            if (!File.Exists(logFile))
+            {
+                MessageBox.Show(this, "Première utilisation : sélectionnez un dossier pour l'installation du projet.", "Initialisation", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                using var fbd = new FolderBrowserDialog();
+                if (fbd.ShowDialog(this) == DialogResult.OK)
+                {
+                    _rootPath = fbd.SelectedPath;
+                    Directory.CreateDirectory(Path.Combine(_rootPath, "BDD", "Réunions"));
+                    Directory.CreateDirectory(Path.Combine(_rootPath, "Export"));
+                    File.WriteAllText(logFile, _rootPath);
+
+                    var neant = _importFacade.GenererParticipantNeant();
+                    _importFacade.CreerFichierBDDInitial(_rootPath, neant);
+
+                    _listeParticipants = new List<Participant> { neant };
+                    MessageBox.Show(this, "Initialisation terminée.", "OK", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    Application.Exit();
+                }
+            }
+            else
+            {
+                _rootPath = File.ReadAllText(logFile);
+                _listeParticipants = _importFacade.ChargerDepuisBDDLocale(_rootPath);
+
+                if (_listeParticipants.Count == 0)
+                {
+                    _listeParticipants.Add(_importFacade.GenererParticipantNeant());
+                }
+            }
+        }
+
+        private void BtnImporter_Click(object? sender, EventArgs e)
+        {
+            using var ofd = new OpenFileDialog();
+            ofd.Title = "Sélectionner le tableur Excel des participants";
+            if (!string.IsNullOrEmpty(_rootPath)) ofd.InitialDirectory = Path.Combine(_rootPath, "BDD");
+            ofd.Filter = "Fichiers Excel (*.xlsx;*.xls)|*.xlsx;*.xls";
+
+            if (ofd.ShowDialog(this) == DialogResult.OK)
+            {
+                var resultats = _importFacade.TraiterImportationExcel(ofd.FileName, _listeParticipants);
+                if (resultats.Count > 0)
+                {
+                    _listeParticipants.AddRange(resultats);
+                    if (!string.IsNullOrEmpty(_rootPath)) _importFacade.SauvegarderDansBDDLocale(_rootPath, _listeParticipants);
+                }
+
+                MessageBox.Show(this, $"Importation terminée. {resultats.Count} participant(s) ajoutés.", "Import", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void BtnEditer_Click(object? sender, EventArgs e)
+        {
+            using var form = new Projet.Form1(_listeParticipants, _rootPath);
+            form.ShowDialog(this);
+            if (!string.IsNullOrEmpty(_rootPath)) _importFacade.SauvegarderDansBDDLocale(_rootPath, _listeParticipants);
+        }
+
+        private void BtnCreer_Click(object? sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(_rootPath))
+            {
+                MessageBox.Show(this, "Aucun dossier racine configuré.", "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var neant = _importFacade.GenererParticipantNeant();
+            _importFacade.CreerFichierBDDInitial(_rootPath, neant);
+            MessageBox.Show(this, "Fichier BDD initial créé.", "Créer", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+    }
+}

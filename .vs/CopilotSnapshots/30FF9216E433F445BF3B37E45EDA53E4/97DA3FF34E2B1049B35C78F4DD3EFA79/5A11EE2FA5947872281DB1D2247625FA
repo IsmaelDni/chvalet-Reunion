@@ -1,0 +1,194 @@
+﻿using GenerateurChevalet.Facades;
+using Projet.BDD_req;
+
+namespace Projet
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+            InitialiserPremierLancement();
+        }
+
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+           
+
+        }
+
+        // Dans votre Form1 :
+        private ImportFacade _importFacade = new ImportFacade();
+        private List<Participant>? listeParticipants;
+        private string? rootPath;
+
+        private void InitialiserPremierLancement()
+        {
+            string logFile = Path.Combine(Application.StartupPath, "config.log");
+
+            // 1. Si le log n'existe pas : Premier lancement
+            if (!File.Exists(logFile))
+            {
+                MessageBox.Show("Première utilisation : Veuillez sélectionner un dossier pour l'installation du projet.");
+
+                using (FolderBrowserDialog fbd = new FolderBrowserDialog())
+                {
+                    if (fbd.ShowDialog() == DialogResult.OK)
+                    {
+                        rootPath = fbd.SelectedPath;
+
+                        // Création des dossiers physiques
+                        Directory.CreateDirectory(Path.Combine(rootPath, "BDD", "Réunions"));
+                        Directory.CreateDirectory(Path.Combine(rootPath, "Export"));
+
+                        // Enregistrement du chemin
+                        File.WriteAllText(logFile, rootPath);
+
+                        // Initialisation de la liste avec le personnel Néant
+                        Participant neant = _importFacade.GenererParticipantNeant();
+                        // 2. Créer physiquement le fichier Excel dans le dossier BDD
+                        _importFacade.CreerFichierBDDInitial(rootPath, neant);
+
+                        // 3. Initialiser la liste en mémoire pour l'affichage
+                        this.listeParticipants = new List<Participant> { neant };
+                        dgvParticipants.DataSource = this.listeParticipants;
+
+                        lblStatut.Text = "Base de données créée et initialisée.";
+                    }
+                    else
+                    {
+                        Application.Exit();
+                    }
+                }
+            }
+            // 2. Si le log existe : Chargement normal
+            else
+            {
+                rootPath = File.ReadAllText(logFile);
+
+                // IMPORTANT : Toujours instancier la liste même au chargement
+                if (this.listeParticipants == null)
+                {
+                    this.listeParticipants = new List<Participant>();
+                    // Ici, vous devriez charger la BDD existante si elle existe
+                    this.listeParticipants.Add(_importFacade.GenererParticipantNeant());
+                }
+
+                dgvParticipants.DataSource = this.listeParticipants;
+                lblStatut.Text = $"Base de données chargée à : {rootPath}";
+            }
+        }
+
+
+        private void btnImporter_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog ofd = new OpenFileDialog())
+            {
+                // Définit le titre de la fenêtre [cite: 1]
+                ofd.Title = "Sélectionner le tableur Excel des participants";
+
+                // CORRECTION : On pointe vers le dossier BDD à l'intérieur du rootPath chargé depuis le log
+                if (!string.IsNullOrEmpty(rootPath))
+                {
+                    ofd.InitialDirectory = Path.Combine(rootPath, "BDD");
+                }   
+
+                // Filtre pour ne voir que les fichiers Excel normés [cite: 24, 25]
+                ofd.Filter = "Fichiers Excel (*.xlsx;*.xls)|*.xlsx;*.xls";
+
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    // 1. Importation via la Facade
+                    var resultats = _importFacade.TraiterImportationExcel(ofd.FileName, this.listeParticipants ??= new List<Participant>());
+
+                    // 2. Mise à jour de la mémoire vive
+                    this.listeParticipants.AddRange(resultats);
+    
+                    // 3. Persistance physique dans la BDD locale 
+                    _importFacade.SauvegarderDansBDDLocale(this.rootPath, this.listeParticipants);
+
+                    // 4. Mise à jour de l'affichage [cite: 36]
+                    dgvParticipants.DataSource = null;
+                    dgvParticipants.DataSource = this.listeParticipants;
+
+                    lblStatut.Text = "BDD locale mise à jour avec succès.";
+                }
+            }
+        }
+
+        // Ajout : Gestionnaire pour Éditer la BDD (ajout/suppression/modification)
+        private void btnEditerBDD_Click(object sender, EventArgs e)
+        {
+            if (this.listeParticipants == null)
+                this.listeParticipants = new List<Participant>();
+
+            // Création d'un menu contextuel simple
+            ContextMenuStrip cms = new ContextMenuStrip();
+            var add = cms.Items.Add("Ajouter");
+            var edit = cms.Items.Add("Modifier");
+            var delete = cms.Items.Add("Supprimer");
+
+            add.Click += (s, ev) =>
+            {
+                using (var dlg = new AddEditParticipantForm(null, true, _importFacade))
+                {
+                    if (dlg.ShowDialog(this) == DialogResult.OK && dlg.ResultParticipant != null)
+                    {
+                        this.listeParticipants.Add(dlg.ResultParticipant);
+                        _importFacade.SauvegarderDansBDDLocale(this.rootPath, this.listeParticipants);
+                        dgvParticipants.DataSource = null;
+                        dgvParticipants.DataSource = this.listeParticipants;
+                    }
+                }
+            };
+
+            edit.Click += (s, ev) =>
+            {
+                if (dgvParticipants.CurrentRow == null) return;
+                var sel = dgvParticipants.CurrentRow.DataBoundItem as Participant;
+                if (sel == null) return;
+
+                using (var dlg = new AddEditParticipantForm(sel, false, _importFacade))
+                {
+                    if (dlg.ShowDialog(this) == DialogResult.OK && dlg.ResultParticipant != null)
+                    {
+                        // Remplacer l'élément sélectionné
+                        int idx = this.listeParticipants.FindIndex(p => p.ID_Personnel == sel.ID_Personnel);
+                        if (idx >= 0)
+                        {
+                            this.listeParticipants[idx] = dlg.ResultParticipant;
+                            _importFacade.SauvegarderDansBDDLocale(this.rootPath, this.listeParticipants);
+                            dgvParticipants.DataSource = null;
+                            dgvParticipants.DataSource = this.listeParticipants;
+                        }
+                    }
+                }
+            };
+
+            delete.Click += (s, ev) =>
+            {
+                if (dgvParticipants.CurrentRow == null) return;
+                var sel = dgvParticipants.CurrentRow.DataBoundItem as Participant;
+                if (sel == null) return;
+
+                if (MessageBox.Show($"Supprimer {sel.Prenom} {sel.Nom} ?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    this.listeParticipants.RemoveAll(p => p.ID_Personnel == sel.ID_Personnel);
+                    _importFacade.SauvegarderDansBDDLocale(this.rootPath, this.listeParticipants);
+                    dgvParticipants.DataSource = null;
+                    dgvParticipants.DataSource = this.listeParticipants;
+                }
+            };
+
+            // Afficher le menu près du bouton
+            var btn = this.btnEditerBDD;
+            cms.Show(btn, new System.Drawing.Point(btn.Width, 0));
+        }
+
+        // Dans votre classe Main / Form1 [cite: 53]
+
+
+        
+    }
+}

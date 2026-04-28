@@ -1,0 +1,108 @@
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\Projet.exe
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\Projet.deps.json
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\Projet.runtimeconfig.json
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\Projet.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\Projet.pdb
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\ExcelDataReader.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\ExcelDataReader.DataSet.dll
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\Projet.csproj.AssemblyReference.cache
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\Projet.Form1.resources
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\Projet.csproj.GenerateResource.cache
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\Projet.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\Projet.AssemblyInfoInputs.cache
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\Projet.AssemblyInfo.cs
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\Projet.csproj.CoreCompileInputs.cache
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\Projet.csproj.Up2Date
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\Projet.dll
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\refint\Projet.dll
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\Projet.pdb
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\Projet.genruntimeconfig.cache
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\ref\Projet.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\ClosedXML.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\ClosedXML.Parser.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\DocumentFormat.OpenXml.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\DocumentFormat.OpenXml.Framework.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\ExcelNumberFormat.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\RBush.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\SixLabors.Fonts.dll
+C:\Users\stage\Documents\Projet\Projet\Projet\bin\Debug\net10.0-windows\Projet.exe
+C:\Users\stage\Documents\Projet\Projet\Projet\bin\Debug\net10.0-windows\Projet.deps.json
+C:\Users\stage\Documents\Projet\Projet\Projet\bin\Debug\net10.0-windows\Projet.runtimeconfig.json
+C:\Users\stage\Documents\Projet\Projet\Projet\bin\Debug\net10.0-windows\Projet.dll
+C:\Users\stage\Documents\Projet\Projet\Projet\bin\Debug\net10.0-windows\Projet.pdb
+C:\Users\stage\Documents\Projet\Projet\Projet\bin\Debug\net10.0-windows\ClosedXML.dll
+C:\Users\stage\Documents\Projet\Projet\Projet\bin\Debug\net10.0-windows\ClosedXML.Parser.dll
+C:\Users\stage\Documents\Projet\Projet\Projet\bin\Debug\net10.0-windows\DocumentFormat.OpenXml.dll
+C:\Users\stage\Documents\Projet\Projet\Projet\bin\Debug\net10.0-windows\DocumentFormat.OpenXml.Framework.dll
+C:\Users\stage\Documents\Projet\Projet\Projet\bin\Debug\net10.0-windows\ExcelDataReader.dll
+C:\Users\stage\Documents\Projet\Projet\Projet\bin\Debug\net10.0-windows\ExcelDataReader.DataSet.dll
+C:\Users\stage\Documents\Projet\Projet\Projet\bin\Debug\net10.0-windows\ExcelNumberFormat.dll
+C:\Users\stage\Documents\Projet\Projet\Projet\bin\Debug\net10.0-windows\RBush.dll
+C:\Users\stage\Documents\Projet\Projet\Projet\bin\Debug\net10.0-windows\SixLabors.Fonts.dll
+C:\Users\stage\Documents\Projet\Projet\Projet\obj\Debug\net10.0-windows\Projet.csproj.AssemblyReference.cache
+C:\Users\stage\Documents\Projet\Projet\Projet\obj\Debug\net10.0-windows\Projet.Form1.resources
+C:\Users\stage\Documents\Projet\Projet\Projet\obj\Debug\net10.0-windows\Projet.csproj.GenerateResource.cache
+C:\Users\stage\Documents\Projet\Projet\Projet\obj\Debug\net10.0-windows\Projet.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\stage\Documents\Projet\Projet\Projet\obj\Debug\net10.0-windows\Projet.AssemblyInfoInputs.cache
+C:\Users\stage\Documents\Projet\Projet\Projet\obj\Debug\net10.0-windows\Projet.AssemblyInfo.cs
+C:\Users\stage\Documents\Projet\Projet\Projet\obj\Debug\net10.0-windows\Projet.csproj.CoreCompileInputs.cache
+C:\Users\stage\Documents\Projet\Projet\Projet\obj\Debug\net10.0-windows\Projet.csproj.Up2Date
+C:\Users\stage\Documents\Projet\Projet\Projet\obj\Debug\net10.0-windows\Projet.dll
+C:\Users\stage\Documents\Projet\Projet\Projet\obj\Debug\net10.0-windows\refint\Projet.dll
+C:\Users\stage\Documents\Projet\Projet\Projet\obj\Debug\net10.0-windows\Projet.pdb
+C:\Users\stage\Documents\Projet\Projet\Projet\obj\Debug\net10.0-windows\Projet.genruntimeconfig.cache
+C:\Users\stage\Documents\Projet\Projet\Projet\obj\Debug\net10.0-windows\ref\Projet.dll
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\Projet.Main.MenuForm.resources
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\bin\Debug\net10.0-windows\Projet.exe
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\bin\Debug\net10.0-windows\Projet.deps.json
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\bin\Debug\net10.0-windows\Projet.runtimeconfig.json
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\bin\Debug\net10.0-windows\Projet.dll
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\bin\Debug\net10.0-windows\Projet.pdb
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\bin\Debug\net10.0-windows\ClosedXML.dll
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\bin\Debug\net10.0-windows\ClosedXML.Parser.dll
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\bin\Debug\net10.0-windows\DocumentFormat.OpenXml.dll
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\bin\Debug\net10.0-windows\DocumentFormat.OpenXml.Framework.dll
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\bin\Debug\net10.0-windows\ExcelDataReader.dll
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\bin\Debug\net10.0-windows\ExcelDataReader.DataSet.dll
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\bin\Debug\net10.0-windows\ExcelNumberFormat.dll
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\bin\Debug\net10.0-windows\RBush.dll
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\bin\Debug\net10.0-windows\SixLabors.Fonts.dll
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\obj\Debug\net10.0-windows\Projet.csproj.AssemblyReference.cache
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\obj\Debug\net10.0-windows\Projet.Form1.resources
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\obj\Debug\net10.0-windows\Projet.Main.MenuForm.resources
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\obj\Debug\net10.0-windows\Projet.csproj.GenerateResource.cache
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\obj\Debug\net10.0-windows\Projet.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\obj\Debug\net10.0-windows\Projet.AssemblyInfoInputs.cache
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\obj\Debug\net10.0-windows\Projet.AssemblyInfo.cs
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\obj\Debug\net10.0-windows\Projet.csproj.CoreCompileInputs.cache
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\obj\Debug\net10.0-windows\Projet.csproj.Up2Date
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\obj\Debug\net10.0-windows\Projet.dll
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\obj\Debug\net10.0-windows\refint\Projet.dll
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\obj\Debug\net10.0-windows\Projet.pdb
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\obj\Debug\net10.0-windows\Projet.genruntimeconfig.cache
+C:\Users\stage\Documents\Projet (2)\Projet\Projet\obj\Debug\net10.0-windows\ref\Projet.dll
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\Projet.ListeEditionForm.resources
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\itext.barcodes.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\itext.bouncy-castle-connector.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\itext.forms.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\itext.io.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\itext.kernel.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\itext.layout.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\itext.pdfa.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\itext.pdfua.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\itext.sign.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\itext.styledxmlparser.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\itext.svg.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\itext.commons.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\Microsoft.DotNet.PlatformAbstractions.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\Microsoft.Extensions.DependencyModel.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\Microsoft.Extensions.Logging.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\Microsoft.Extensions.Options.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\Microsoft.Extensions.Primitives.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\Newtonsoft.Json.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\BouncyCastle.Cryptography.dll
+C:\Users\stage\Documents\Projet\Projet\bin\Debug\net10.0-windows\itext.bouncy-castle-adapter.dll
+C:\Users\stage\Documents\Projet\Projet\obj\Debug\net10.0-windows\Projet.Main.AjouterParticipantForm.resources

@@ -1,0 +1,96 @@
+﻿using GenerateurChevalet.Facades;
+using Projet.BDD_req;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Windows.Forms;
+
+namespace Projet.Main
+{
+    public class MenuForm : Form
+    {
+        private readonly ImportFacade _importFacade = new ImportFacade();
+        private readonly List<Participant> _listeParticipants = new List<Participant>();
+
+        private Button btnImporter;
+        private Button btnEditer;
+        private Button btnCreer;
+
+        public MenuForm()
+        {
+            InitializeComponents();
+            Text = "Menu principal";
+            StartPosition = FormStartPosition.CenterScreen;
+            Width = 400;
+            Height = 160;
+        }
+
+        private void InitializeComponents()
+        {
+            btnImporter = new Button { Text = "Importer", Left = 20, Top = 20, Width = 100 };
+            btnEditer = new Button { Text = "Éditer", Left = 140, Top = 20, Width = 100 };
+            btnCreer = new Button { Text = "Créer liste", Left = 260, Top = 20, Width = 100 };
+
+            btnImporter.Click += BtnImporter_Click;
+            btnEditer.Click += BtnEditer_Click;
+            btnCreer.Click += BtnCreer_Click;
+
+            Controls.Add(btnImporter);
+            Controls.Add(btnEditer);
+            Controls.Add(btnCreer);
+        }
+
+        private void btnImporter_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog ofd = new OpenFileDialog())
+            {
+                // Définit le titre de la fenêtre [cite: 1]
+                ofd.Title = "Sélectionner le tableur Excel des participants";
+
+                // CORRECTION : On pointe vers le dossier BDD à l'intérieur du rootPath chargé depuis le log
+                if (!string.IsNullOrEmpty(rootPath))
+                {
+                    ofd.InitialDirectory = Path.Combine(rootPath, "BDD");
+                }
+
+                // Filtre pour ne voir que les fichiers Excel normés [cite: 24, 25]
+                ofd.Filter = "Fichiers Excel (*.xlsx;*.xls)|*.xlsx;*.xls";
+
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    // 1. Importation via la Facade
+                    var resultats = _importFacade.TraiterImportationExcel(ofd.FileName, this.listeParticipants ??= new List<Participant>());
+
+                    // 2. Mise à jour de la mémoire vive
+                    this.listeParticipants.AddRange(resultats);
+
+                    // 3. Persistance physique dans la BDD locale 
+                    _importFacade.SauvegarderDansBDDLocale(this.rootPath, this.listeParticipants);
+
+                    // 4. Mise à jour de l'affichage [cite: 36]
+                    dgvParticipants.DataSource = null;
+                    dgvParticipants.DataSource = this.listeParticipants;
+
+                    lblStatut.Text = "BDD locale mise à jour avec succès.";
+                }
+            }
+        }
+
+        private void BtnEditer_Click(object? sender, EventArgs e)
+        {
+            // Ouvre Form1 en mode édition (DataGridView)
+            using (var form = new Projet.Form1(_listeParticipants))
+            {
+                form.ShowDialog(this);
+                // _listeParticipants est partagé par référence : les modifications sont visibles ici
+            }
+        }
+
+        private void BtnCreer_Click(object? sender, EventArgs e)
+        {
+            var neant = _importFacade.GenererParticipantNeant();
+            _importFacade.CreerFichierBDDInitial(Application.StartupPath, neant);
+            MessageBox.Show(this, "Fichier BDD initial créé.", "Créer", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+    }
+}

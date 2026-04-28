@@ -1,0 +1,187 @@
+﻿using GenerateurChevalet.Facades;
+using Projet.BDD_req;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.IO;
+using System.Linq;
+using System.Windows.Forms;
+using System.Globalization;
+using System.Text.RegularExpressions;
+
+namespace Projet
+{
+    public partial class ListeEditionForm : Form
+    {
+        private readonly ImportFacade _importFacade = new ImportFacade();
+        private List<Participant> _baseComplete;
+        private string _rootPath;
+
+        public ListeEditionForm(List<Participant> baseComplete, string rootPath)
+        {
+            InitializeComponent();
+            _baseComplete = baseComplete;
+            _rootPath = rootPath;
+
+            DeselectionnerTout();
+
+            // S'assurer que le formulaire se nettoie à la fermeture 
+            this.FormClosed += (s, e) => NettoyerMemoire();
+
+            ChargerDonnees();
+        }
+
+        private void DeselectionnerTout()
+        {
+            if (_baseComplete != null)
+            {
+                foreach (var p in _baseComplete)
+                {
+                    p.Selection = false;
+                }
+            }
+        }
+
+        private void NettoyerMemoire()
+
+        {
+
+            // 1. On désélectionne tout pour que la mémoire partagée soit propre
+            DeselectionnerTout();
+
+            // 2. On détache la source de données du GridView
+            dgvEdition.DataSource = null;
+
+            // 3. On vide la référence à la liste pour aider le Garbage Collector
+            _baseComplete = null;   
+
+            // 4. Appel optionnel au Garbage Collector pour libérer la RAM immédiatement
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+
+        }
+
+        private void ChargerDonnees()
+        {
+            // Tri par Service puis Grade comme demandé dans l'audio
+            var listeTriee = _baseComplete;
+
+            dgvEdition.DataSource = null;
+            dgvEdition.DataSource = listeTriee;
+
+            // Configuration de la colonne de sélection (Case à cocher)
+            if (dgvEdition.Columns["Selection"] != null)
+            {
+                dgvEdition.Columns["Selection"].HeaderText = "Sélectionner";
+                dgvEdition.Columns["Selection"].DisplayIndex = 0;
+                dgvEdition.Columns["Selection"].ReadOnly = false;
+            }
+
+            // Verrouillage de l'ID pour ne pas corrompre la BDD [cite: 33]
+            if (dgvEdition.Columns["ID_Personnel"] != null)
+            {
+                dgvEdition.Columns["ID_Personnel"].ReadOnly = true;
+                dgvEdition.Columns["ID_Personnel"].DefaultCellStyle.BackColor = System.Drawing.Color.LightGray;
+            }
+        }
+
+        private void btnChargerListe_Click(object sender, EventArgs e)
+        {
+            using (var ofd = new OpenFileDialog())
+            {
+                ofd.InitialDirectory = Path.Combine(_rootPath, "BDD", "Réunions");
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    var idsExistants = _importFacade.RecupererIdsDuneReunion(ofd.FileName);
+
+                    // On réinitialise toutes les sélections
+                    _baseComplete.ForEach(p => p.Selection = false);
+
+                    // On coche ceux qui sont dans le fichier
+                    foreach (var p in _baseComplete)
+                    {
+                        if (idsExistants.Contains(p.ID_Personnel))
+                        {
+                            p.Selection = true;
+                        }
+                    }
+
+                    // Essayer d'extraire la date depuis le nom du fichier
+                    DateTime parsedDate = DateTime.MinValue;
+                    bool dateTrouvee = false;
+                    string fileName = Path.GetFileNameWithoutExtension(ofd.FileName) ?? string.Empty;
+
+                    // 1) Pattern dd-MM-yyyy (ex: ID_liste_29-01-2026_01)
+                    var m = Regex.Match(fileName, @"\b(\d{2}-\d{2}-\d{4})\b");
+                    if (m.Success && DateTime.TryParseExact(m.Groups[1].Value, "dd-MM-yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out parsedDate))
+                    {
+                        dateTrouvee = true;
+                    }
+                    else
+                    {
+                        // 2) 8 chiffres possibles (yyyyMMdd ou ddMMyyyy)
+                        m = Regex.Match(fileName, @"\b(\d{8})\b");
+                        if (m.Success)
+                        {
+                            string digits = m.Groups[1].Value;
+                            if (DateTime.TryParseExact(digits, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out parsedDate))
+                            {
+                                dateTrouvee = true;
+                            }
+                            else if (DateTime.TryParseExact(digits, "ddMMyyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out parsedDate))
+                            {
+                                dateTrouvee = true;
+                            }
+                        }
+                    }
+
+                    if (dateTrouvee)
+                    {
+                        // S'assurer que la valeur est dans les bornes du DateTimePicker
+                        try
+                        {
+                            if (parsedDate < dtpDateReunion.MinDate) dtpDateReunion.Value = dtpDateReunion.MinDate;
+                            else if (parsedDate > dtpDateReunion.MaxDate) dtpDateReunion.Value = dtpDateReunion.MaxDate;
+                            else dtpDateReunion.Value = parsedDate;
+                        }
+                        catch
+                        {
+                            // Contrôle peut ne pas être initialisé dans certains contextes, ignorer
+                        }
+                    }
+
+                    dgvEdition.Refresh();
+                }
+            }
+        }
+
+        private void btnEnregistrerListe_Click(object sender, EventArgs e)
+        {
+            var selection = _baseComplete.Where(p => p.Selection).ToList();
+
+            if (selection.Count == 0)
+            {
+                MessageBox.Show("Veuillez cocher au moins un participant.");
+                return;
+            }
+
+            // Récupération de la date programmée
+            DateTime dateChoisie = dtpDateReunion.Value;
+
+            // Transmission de la date à la façade
+            _importFacade.CreerFichierReunion(_rootPath, selection, _baseComplete, dateChoisie);
+
+            MessageBox.Show($"La liste pour la réunion du {dateChoisie.ToShortDateString()} a été enregistrée !");
+            this.Close();
+        }
+
+        // Pour valider le clic immédiatement sur la checkbox
+        private void dgvEdition_CurrentCellDirtyStateChanged(object sender, EventArgs e)
+        {
+            if (dgvEdition.IsCurrentCellDirty)
+            {
+                dgvEdition.CommitEdit(DataGridViewDataErrorContexts.Commit);
+            }
+        }
+    }
+}
